@@ -13,7 +13,9 @@ export const myProfile: ProfileData = {
     "fontFamily": "Unbounded",
     "cardRadius": 16,
     "pageRadius": 32,
-    "socialIconStyle": "badges"
+    "socialIconStyle": "colored_icons",
+    "socialIconSize": 32,
+    "useUniverseBackground": true
   },
   "socials": [
     {
@@ -90,28 +92,28 @@ export const myProfile: ProfileData = {
       "id": "s_spotify",
       "platform": "spotify",
       "title": "Spotify",
-      "category": "music",
+      "category": "stream",
       "url": "https://open.spotify.com/artist/3yFMC9nDGATXOAz8HsvKVG"
     },
     {
       "id": "s_applemusic",
       "platform": "applemusic",
       "title": "Apple Music",
-      "category": "music",
+      "category": "stream",
       "url": "https://music.apple.com/us/artist/kirtsoy/1794251361"
     },
     {
       "id": "s_ytmusic",
       "platform": "youtubemusic",
       "title": "YouTube Music",
-      "category": "music",
+      "category": "stream",
       "url": "https://music.youtube.com/channel/UCm241CE93k5deapyTbN5EqA"
     },
     {
       "id": "s_amazonmusic",
       "platform": "amazonmusic",
       "title": "Amazon Music",
-      "category": "music",
+      "category": "stream",
       "url": "https://music.amazon.com/artists/B0CZ3KDKSM/kirtsoy"
     }
   ],
@@ -150,6 +152,13 @@ export const myProfile: ProfileData = {
       ]
     },
     {
+      "id": "b_1791799776176",
+      "type": "music_embed",
+      "title": "420 mixtape (vol.1)",
+      "spotifyUri": "https://open.spotify.com/album/5ut0NCnFPQYW0XDQsbodlg?si=WKx8WhWOQn2LabDOH9jRQw",
+      "gridColumn": "full"
+    },
+    {
       "id": "b_1791800552976",
       "type": "youtube_carousel",
       "title": "Youtube Vlogs",
@@ -178,25 +187,20 @@ export const myProfile: ProfileData = {
       ]
     },
     {
-      "id": "b_1791799776176",
-      "type": "music_embed",
-      "title": "Любимый трек / Плейлист",
-      "spotifyUri": "https://open.spotify.com/album/5ut0NCnFPQYW0XDQsbodlg?si=WKx8WhWOQn2LabDOH9jRQw",
-      "gridColumn": "full"
-    },
-    {
       "id": "b1",
       "type": "image_link",
       "title": "🔥 My Main Project / Latest Release",
       "url": "https://github.com",
       "imageUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80",
-      "gridColumn": "full"
+      "gridColumn": "full",
+      "hidden": true
     },
     {
       "id": "b2",
       "type": "section_title",
       "title": "Featured Works & Products",
-      "gridColumn": "full"
+      "gridColumn": "full",
+      "hidden": true
     },
     {
       "id": "b3",
@@ -227,7 +231,8 @@ export const myProfile: ProfileData = {
           "url": "https://yourstore.com",
           "buttonText": "Download"
         }
-      ]
+      ],
+      "hidden": true
     },
     {
       "id": "b4",
@@ -235,7 +240,8 @@ export const myProfile: ProfileData = {
       "title": "Join Community & Chat 💬",
       "url": "https://t.me",
       "imageUrl": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80",
-      "gridColumn": "left"
+      "gridColumn": "left",
+      "hidden": true
     },
     {
       "id": "b5",
@@ -243,58 +249,22 @@ export const myProfile: ProfileData = {
       "title": "Read My Tech Blog ✍️",
       "url": "https://medium.com",
       "imageUrl": "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=600&q=80",
-      "gridColumn": "right"
-    },
-    {
-      "id": "b_1791799773911",
-      "type": "image_link",
-      "title": "Большая карточка проекта",
-      "url": "https://",
-      "imageUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80",
-      "gridColumn": "full"
-    },
-    {
-      "id": "b_1791799775495",
-      "type": "half_card",
-      "title": "Компактная карточка",
-      "url": "https://",
-      "imageUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80",
-      "gridColumn": "left"
-    },
-    {
-      "id": "b_1791799776608",
-      "type": "video_embed",
-      "title": "Мое новое видео",
-      "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-      "gridColumn": "full"
-    },
-    {
-      "id": "b_1791799779351",
-      "type": "image_link",
-      "title": "Большая карточка проекта",
-      "url": "https://",
-      "imageUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80",
-      "gridColumn": "full"
-    },
-    {
-      "id": "b_1791799895959",
-      "type": "video_embed",
-      "title": "Мое новое видео",
-      "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-      "gridColumn": "full"
+      "gridColumn": "right",
+      "hidden": true
     }
   ],
   "avatarConfig": {
-    "size": 165,
+    "size": 138,
     "shape": "cutout",
     "zoom": 1,
     "offsetX": 0,
     "offsetY": 0,
-    "cutoutOffsetY": -95,
+    "cutoutOffsetY": -134,
     "borderWidth": 2,
     "borderColor": "#100e33",
-    "hasGlow": false,
-    "glowColor": "#100e33"
+    "hasGlow": true,
+    "glowColor": "#100e33",
+    "cutoutCropBottom": 27
   },
   "bannerConfig": {
     "enabled": true,
