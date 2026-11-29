@@ -27,7 +27,7 @@ export const ImageLinkCard: React.FC<ImageLinkCardProps> = ({ block, isHalf = fa
         className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
       />
 
-      {/* Dark Gradient Overlay: exact hoo.be recipe */}
+      {/* Dark Gradient Overlay */}
       <div 
         className="pointer-events-none absolute inset-0 transition-opacity duration-300"
         style={{

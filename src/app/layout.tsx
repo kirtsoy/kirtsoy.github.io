@@ -2,8 +2,20 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "kirtsoy | Hoo.be",
+  title: "kirtsoy",
   description: "artist | streamer | vlogger",
+  openGraph: {
+    title: "kirtsoy",
+    description: "artist | streamer | vlogger",
+    url: "https://kirtsoy.github.io/",
+    siteName: "kirtsoy",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "kirtsoy",
+    description: "artist | streamer | vlogger",
+  },
 };
 
 export default function RootLayout({

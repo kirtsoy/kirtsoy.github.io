@@ -262,7 +262,7 @@ export default function AdminPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `hoobe_presets_${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `kirtsoy_presets_${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -637,7 +637,7 @@ export default function AdminPage() {
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-2">
             <Settings className="w-6 h-6 text-sky-400" />
-            <h1 className="text-xl font-bold">Конструктор Hoo.be</h1>
+            <h1 className="text-xl font-bold">Конструктор Kirtsoy</h1>
           </div>
           <Link
             href="/"

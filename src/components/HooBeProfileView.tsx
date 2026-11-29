@@ -40,7 +40,7 @@ export const HooBeProfileView: React.FC<HooBeProfileViewProps> = ({ profile, isP
         />
       )}
 
-      {/* Основная карточка профиля HooBe */}
+      {/* Основная карточка профиля Kirtsoy */}
       <main 
         className={`w-full max-w-[540px] pb-8 ${
           isPreview ? 'my-0 rounded-[28px]' : 'min-h-screen sm:min-h-0 sm:my-8 sm:rounded-[32px]'
