@@ -46,6 +46,9 @@ export interface YouTubeCarouselItem {
 }
 
 export type BlockType = 
+  | 'twitch_live'
+  | 'tiktok_embed'
+  | 'instagram_embed'
   | 'image_link'
   | 'half_card'
   | 'carousel'
@@ -98,7 +101,33 @@ export interface MusicEmbedBlockData extends BaseBlock {
   spotifyUri: string;
 }
 
+export interface TwitchLiveBlockData extends BaseBlock {
+  type: 'twitch_live';
+  channel: string;
+  title?: string;
+  showOfflineCard?: boolean;
+  mutedByDefault?: boolean;
+}
+
+export interface TikTokEmbedBlockData extends BaseBlock {
+  type: 'tiktok_embed';
+  username: string;
+  title?: string;
+}
+
+export interface InstagramEmbedBlockData extends BaseBlock {
+  type: 'instagram_embed';
+  username: string;
+  title?: string;
+  mode?: 'reels' | 'behold';
+  postUrls?: string[];
+  beholdFeedUrl?: string;
+}
+
 export type ContentBlock = 
+  | TwitchLiveBlockData
+  | TikTokEmbedBlockData
+  | InstagramEmbedBlockData
   | ImageLinkBlockData 
   | SectionTitleBlockData 
   | CarouselBlockData 

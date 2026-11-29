@@ -43,6 +43,12 @@ def main():
     old_repo = "hoobe-app"
     new_repo = "kirtsoy.github.io"
 
+    if "--status" in sys.argv:
+        runs = api_req(f"https://api.github.com/repos/{owner}/{new_repo}/actions/runs?per_page=1", token)
+        r = runs["workflow_runs"][0]
+        print(f"Workflow: {r['name']} | status: {r['status']} | conclusion: {r['conclusion']} | url: {r['html_url']}")
+        return
+
     # 1. Check if kirtsoy.github.io already exists; if not, rename hoobe-app -> kirtsoy.github.io
     try:
         api_req(f"https://api.github.com/repos/{owner}/{new_repo}", token)

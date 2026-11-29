@@ -366,11 +366,53 @@ export default function AdminPage() {
   };
 
   // Добавление блоков
-  const addBlock = (type: 'image_link' | 'half_card' | 'video_embed' | 'music_embed' | 'section_title' | 'youtube_carousel') => {
+  const addBlock = (
+    type:
+      | 'twitch_live'
+      | 'tiktok_embed'
+      | 'instagram_embed'
+      | 'image_link'
+      | 'half_card'
+      | 'video_embed'
+      | 'music_embed'
+      | 'section_title'
+      | 'youtube_carousel'
+  ) => {
     const newId = 'b_' + Date.now();
     let newBlock: ContentBlock;
 
-    if (type === 'youtube_carousel') {
+    if (type === 'twitch_live') {
+      newBlock = {
+        id: newId,
+        type: 'twitch_live',
+        title: 'Стрим на Twitch',
+        channel: 'kirtsoy_official',
+        showOfflineCard: false,
+        mutedByDefault: true,
+        gridColumn: 'full',
+      };
+      setProfile(prev => ({ ...prev, blocks: [newBlock, ...prev.blocks] }));
+      return;
+    } else if (type === 'tiktok_embed') {
+      newBlock = {
+        id: newId,
+        type: 'tiktok_embed',
+        title: 'TikTok',
+        username: 'kirtsoy_official',
+        gridColumn: 'full',
+      };
+    } else if (type === 'instagram_embed') {
+      newBlock = {
+        id: newId,
+        type: 'instagram_embed',
+        title: 'Instagram',
+        username: 'kirtsoy',
+        mode: 'reels',
+        postUrls: [''],
+        beholdFeedUrl: '',
+        gridColumn: 'full',
+      };
+    } else if (type === 'youtube_carousel') {
       newBlock = {
         id: newId,
         type: 'youtube_carousel',
@@ -1661,6 +1703,27 @@ export default function AdminPage() {
             {/* Кнопки добавления */}
             <div className="grid grid-cols-2 gap-2 text-xs">
               <button
+                type="button"
+                onClick={() => addBlock('twitch_live')}
+                className="p-2.5 bg-purple-950/40 hover:bg-purple-900/40 border border-purple-700/60 rounded-xl flex items-center justify-center gap-1.5 font-semibold text-purple-300 transition-colors cursor-pointer"
+              >
+                🔴 + Twitch Live
+              </button>
+              <button
+                type="button"
+                onClick={() => addBlock('tiktok_embed')}
+                className="p-2.5 bg-cyan-950/40 hover:bg-cyan-900/40 border border-cyan-700/60 rounded-xl flex items-center justify-center gap-1.5 font-semibold text-cyan-300 transition-colors cursor-pointer"
+              >
+                🎵 + TikTok Профиль
+              </button>
+              <button
+                type="button"
+                onClick={() => addBlock('instagram_embed')}
+                className="col-span-2 p-2.5 bg-pink-950/40 hover:bg-pink-900/40 border border-pink-700/60 rounded-xl flex items-center justify-center gap-1.5 font-semibold text-pink-300 transition-colors cursor-pointer"
+              >
+                📸 + Instagram (Reels / Автолента)
+              </button>
+              <button
                 onClick={() => addBlock('youtube_carousel')}
                 className="col-span-2 p-2.5 bg-rose-950/40 hover:bg-rose-900/40 border border-rose-800/60 rounded-xl flex items-center justify-center gap-2 font-semibold text-rose-300 transition-colors"
               >
@@ -1753,6 +1816,199 @@ export default function AdminPage() {
                       </button>
                     </div>
                   </div>
+
+                  {/* TWITCH LIVE */}
+                  {block.type === 'twitch_live' && (
+                    <div className="flex flex-col gap-2 p-2.5 bg-purple-950/20 rounded-xl border border-purple-800/40 text-xs">
+                      <input
+                        type="text"
+                        value={block.title || ''}
+                        onChange={(e) => {
+                          const updated = [...profile.blocks];
+                          (updated[idx] as any).title = e.target.value;
+                          setProfile(prev => ({ ...prev, blocks: updated }));
+                        }}
+                        className="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-white"
+                        placeholder="Заголовок (например: Стрим на Twitch)"
+                      />
+                      <input
+                        type="text"
+                        value={block.channel}
+                        onChange={(e) => {
+                          const updated = [...profile.blocks];
+                          (updated[idx] as any).channel = e.target.value;
+                          setProfile(prev => ({ ...prev, blocks: updated }));
+                        }}
+                        className="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-purple-300 font-mono"
+                        placeholder="Канал Twitch (например: kirtsoy_official)"
+                      />
+                      <label className="flex items-center gap-2 text-[11px] text-neutral-300 cursor-pointer pt-0.5">
+                        <input
+                          type="checkbox"
+                          checked={block.showOfflineCard ?? false}
+                          onChange={(e) => {
+                            const updated = [...profile.blocks];
+                            (updated[idx] as any).showOfflineCard = e.target.checked;
+                            setProfile(prev => ({ ...prev, blocks: updated }));
+                          }}
+                          className="w-3.5 h-3.5 rounded text-purple-500"
+                        />
+                        Показывать карточку канала, даже когда оффлайн
+                      </label>
+                    </div>
+                  )}
+
+                  {/* TIKTOK EMBED */}
+                  {block.type === 'tiktok_embed' && (
+                    <div className="flex flex-col gap-2 p-2.5 bg-cyan-950/20 rounded-xl border border-cyan-800/40 text-xs">
+                      <input
+                        type="text"
+                        value={block.title || ''}
+                        onChange={(e) => {
+                          const updated = [...profile.blocks];
+                          (updated[idx] as any).title = e.target.value;
+                          setProfile(prev => ({ ...prev, blocks: updated }));
+                        }}
+                        className="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-white"
+                        placeholder="Заголовок (например: TikTok)"
+                      />
+                      <input
+                        type="text"
+                        value={block.username}
+                        onChange={(e) => {
+                          const updated = [...profile.blocks];
+                          (updated[idx] as any).username = e.target.value;
+                          setProfile(prev => ({ ...prev, blocks: updated }));
+                        }}
+                        className="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-cyan-300 font-mono"
+                        placeholder="Ник в TikTok (например: kirtsoy_official)"
+                      />
+                    </div>
+                  )}
+
+                  {/* INSTAGRAM EMBED */}
+                  {block.type === 'instagram_embed' && (
+                    <div className="flex flex-col gap-2.5 p-2.5 bg-pink-950/20 rounded-xl border border-pink-800/40 text-xs">
+                      <div className="grid grid-cols-2 gap-2">
+                        <input
+                          type="text"
+                          value={block.title || ''}
+                          onChange={(e) => {
+                            const updated = [...profile.blocks];
+                            (updated[idx] as any).title = e.target.value;
+                            setProfile(prev => ({ ...prev, blocks: updated }));
+                          }}
+                          className="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-white"
+                          placeholder="Заголовок (Instagram)"
+                        />
+                        <input
+                          type="text"
+                          value={block.username}
+                          onChange={(e) => {
+                            const updated = [...profile.blocks];
+                            (updated[idx] as any).username = e.target.value;
+                            setProfile(prev => ({ ...prev, blocks: updated }));
+                          }}
+                          className="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-pink-300 font-mono"
+                          placeholder="Ник (kirtsoy)"
+                        />
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-1.5 bg-neutral-950 p-1 rounded-lg border border-neutral-800">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const updated = [...profile.blocks];
+                            (updated[idx] as any).mode = 'reels';
+                            setProfile(prev => ({ ...prev, blocks: updated }));
+                          }}
+                          className={`py-1 rounded text-[11px] font-medium cursor-pointer ${
+                            (block.mode || 'reels') === 'reels'
+                              ? 'bg-pink-600 text-white'
+                              : 'text-neutral-400 hover:text-white'
+                          }`}
+                        >
+                          🎬 Reels / Посты
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const updated = [...profile.blocks];
+                            (updated[idx] as any).mode = 'behold';
+                            setProfile(prev => ({ ...prev, blocks: updated }));
+                          }}
+                          className={`py-1 rounded text-[11px] font-medium cursor-pointer ${
+                            block.mode === 'behold'
+                              ? 'bg-pink-600 text-white'
+                              : 'text-neutral-400 hover:text-white'
+                          }`}
+                        >
+                          ⚡ Автолента (Behold)
+                        </button>
+                      </div>
+
+                      {block.mode === 'behold' ? (
+                        <input
+                          type="text"
+                          value={block.beholdFeedUrl || ''}
+                          onChange={(e) => {
+                            const updated = [...profile.blocks];
+                            (updated[idx] as any).beholdFeedUrl = e.target.value;
+                            setProfile(prev => ({ ...prev, blocks: updated }));
+                          }}
+                          className="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-pink-200 font-mono"
+                          placeholder="https://feeds.behold.so/..."
+                        />
+                      ) : (
+                        <div className="flex flex-col gap-1.5">
+                          {(block.postUrls || ['']).map((postUrl, pIdx) => (
+                            <div key={pIdx} className="flex items-center gap-1.5">
+                              <input
+                                type="text"
+                                value={postUrl}
+                                onChange={(e) => {
+                                  const updated = [...profile.blocks];
+                                  const urls = [...((updated[idx] as any).postUrls || [''])];
+                                  urls[pIdx] = e.target.value;
+                                  (updated[idx] as any).postUrls = urls;
+                                  setProfile(prev => ({ ...prev, blocks: updated }));
+                                }}
+                                className="flex-1 bg-neutral-900 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-pink-200 font-mono"
+                                placeholder="https://www.instagram.com/reel/..."
+                              />
+                              {(block.postUrls || []).length > 1 && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    const updated = [...profile.blocks];
+                                    const urls = [...((updated[idx] as any).postUrls || [])];
+                                    urls.splice(pIdx, 1);
+                                    (updated[idx] as any).postUrls = urls;
+                                    setProfile(prev => ({ ...prev, blocks: updated }));
+                                  }}
+                                  className="p-1.5 text-neutral-400 hover:text-red-400 cursor-pointer"
+                                >
+                                  <Trash2 className="w-3.5 h-3.5" />
+                                </button>
+                              )}
+                            </div>
+                          ))}
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const updated = [...profile.blocks];
+                              const urls = [...((updated[idx] as any).postUrls || []), ''];
+                              (updated[idx] as any).postUrls = urls;
+                              setProfile(prev => ({ ...prev, blocks: updated }));
+                            }}
+                            className="py-1 text-[11px] text-pink-300 hover:text-pink-200 bg-pink-950/40 rounded-lg border border-pink-800/40 cursor-pointer"
+                          >
+                            + Добавить ещё ссылку на Reel / Пост
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  )}
 
                   {/* РЕДАКТОР КАРУСЕЛИ YOUTUBE С ПЕРЕМЕЩЕНИЕМ ВИДЕО */}
                   {block.type === 'youtube_carousel' && (

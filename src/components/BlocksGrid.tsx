@@ -8,6 +8,9 @@ import { CarouselBlock } from './CarouselBlock';
 import { VideoEmbedCard } from './VideoEmbedCard';
 import { MusicEmbedCard } from './MusicEmbedCard';
 import { YouTubeCarousel } from './YouTubeCarousel';
+import { TwitchLiveCard } from './TwitchLiveCard';
+import { TikTokEmbedCard } from './TikTokEmbedCard';
+import { InstagramEmbedCard } from './InstagramEmbedCard';
 
 interface BlocksGridProps {
   blocks: ContentBlock[];
@@ -20,6 +23,18 @@ export const BlocksGrid: React.FC<BlocksGridProps> = ({ blocks }) => {
   return (
     <div className="w-full px-4 py-2 flex flex-col gap-4">
       {visibleBlocks.map((block) => {
+        if (block.type === 'twitch_live') {
+          return <TwitchLiveCard key={block.id} block={block} />;
+        }
+
+        if (block.type === 'tiktok_embed') {
+          return <TikTokEmbedCard key={block.id} block={block} />;
+        }
+
+        if (block.type === 'instagram_embed') {
+          return <InstagramEmbedCard key={block.id} block={block} />;
+        }
+
         if (block.type === 'section_title') {
           return <SectionTitle key={block.id} title={block.title} />;
         }
