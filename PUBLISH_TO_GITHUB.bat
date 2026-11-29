@@ -1,0 +1,23 @@
+@echo off
+setlocal
+cd /d "%~dp0"
+title Publish Kirtsoy Hoo.be to GitHub & Vercel
+
+echo ========================================================
+echo    PUBLISH KIRTSOY HOO.BE TO GITHUB (AUTO-DEPLOY)
+echo ========================================================
+echo.
+echo [1/3] Checking changes...
+git status -s
+echo.
+echo [2/3] Committing saved profile, presets and uploads...
+git add src/data/myProfile.ts src/data/presets.json public/uploads/
+git commit -m "chore(content): update profile from local admin"
+echo.
+echo [3/3] Pushing to GitHub (origin/master)...
+git push origin master
+echo.
+echo ========================================================
+echo    DONE! Vercel will auto-deploy in ~30 seconds.
+echo ========================================================
+pause
