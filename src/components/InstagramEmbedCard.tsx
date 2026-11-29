@@ -138,19 +138,17 @@ export const InstagramEmbedCard: React.FC<InstagramEmbedCardProps> = ({ block })
           </div>
         )
       ) : validEmbeds.length > 0 ? (
-        /* Режим 1: Избранные Reels / Посты по ссылкам */
-        <div className="flex gap-2.5 overflow-x-auto snap-x snap-mandatory pb-1">
+        /* Режим 1: Избранные Reels / Посты по ссылкам (вертикально вниз) */
+        <div className="flex flex-col gap-3">
           {validEmbeds.map((item, idx) => (
             <div
               key={`${item.embed}-${idx}`}
-              className={`shrink-0 snap-start rounded-[12px] overflow-hidden bg-white border border-white/15 ${
-                validEmbeds.length > 1 ? 'w-[86%]' : 'w-full'
-              }`}
+              className="w-full rounded-[12px] overflow-hidden bg-white border border-white/15"
             >
               <iframe
                 src={item.embed}
                 title={`Instagram Embed ${idx + 1}`}
-                className="w-full h-[460px] border-0"
+                className="w-full h-[500px] border-0"
                 loading="lazy"
                 allowTransparency
               />
