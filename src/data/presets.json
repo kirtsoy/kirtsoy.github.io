@@ -1583,12 +1583,12 @@
     }
   },
   {
-    "id": "preset_1795643235311",
+    "id": "preset_1795958802655",
     "name": "base 2",
-    "description": "Пользовательский пресет от 26.11.2026",
+    "description": "Пользовательский пресет от 29.11.2026",
     "badge": "CUSTOM",
     "isSystem": false,
-    "createdAt": "2026-11-25T21:47:15.311Z",
+    "createdAt": "2026-11-29T13:26:42.672Z",
     "profile": {
       "username": "kirtsoy",
       "displayName": "",
@@ -1707,6 +1707,15 @@
         }
       ],
       "blocks": [
+        {
+          "id": "b_1795958791105",
+          "type": "twitch_live",
+          "title": "Стрим на Twitch",
+          "channel": "kirtsoy_official",
+          "showOfflineCard": false,
+          "mutedByDefault": true,
+          "gridColumn": "full"
+        },
         {
           "id": "b_1791800242183",
           "type": "youtube_carousel",

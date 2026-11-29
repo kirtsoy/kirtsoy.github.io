@@ -119,6 +119,15 @@ export const myProfile: ProfileData = {
   ],
   "blocks": [
     {
+      "id": "b_1795958769873",
+      "type": "twitch_live",
+      "title": "Стрим на Twitch",
+      "channel": "kirtsoy_official",
+      "showOfflineCard": false,
+      "mutedByDefault": true,
+      "gridColumn": "full"
+    },
+    {
       "id": "b_1791800242183",
       "type": "youtube_carousel",
       "title": "🎬 Music Videos",
