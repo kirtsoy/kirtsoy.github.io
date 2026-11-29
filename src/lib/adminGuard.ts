@@ -17,17 +17,19 @@ export function isLocalAdminAllowed(reqHeaders?: Headers): boolean {
     return true;
   }
 
-  // Local production build (START_HOOBE.bat -> npm run start):
-  // Require explicit localhost Host and no proxy forwarding headers.
   if (!reqHeaders) {
     return false;
   }
 
-  if (reqHeaders.get('x-vercel-id') || reqHeaders.get('x-forwarded-host')) {
+  if (reqHeaders.get('x-vercel-id')) {
     return false;
   }
 
   const host = (reqHeaders.get('host') || '').toLowerCase().trim();
+  if (!host) {
+    return true;
+  }
+
   return (
     host === 'localhost' ||
     host.startsWith('localhost:') ||
