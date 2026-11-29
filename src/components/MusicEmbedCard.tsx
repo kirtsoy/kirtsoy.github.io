@@ -1,24 +1,13 @@
 import React from 'react';
 import { MusicEmbedBlockData } from '@/types/profile';
+import { getSafeSpotifyEmbedUrl } from '@/lib/url';
 
 interface MusicEmbedCardProps {
   block: MusicEmbedBlockData;
 }
 
 export const MusicEmbedCard: React.FC<MusicEmbedCardProps> = ({ block }) => {
-  // Автоматическое преобразование ссылок на треки, альбомы и плейлисты в Spotify Embed
-  const getSpotifyEmbed = (url: string) => {
-    if (!url) return '';
-    // Если уже embed
-    if (url.includes('open.spotify.com/embed/')) return url;
-    // Обычная ссылка на альбом, трек или плейлист
-    if (url.includes('open.spotify.com/')) {
-      return url.replace('open.spotify.com/', 'open.spotify.com/embed/');
-    }
-    return url;
-  };
-
-  const embedUrl = getSpotifyEmbed(block.spotifyUri);
+  const embedUrl = getSafeSpotifyEmbedUrl(block.spotifyUri);
   // Альбом или плейлист требуют больше высоты (352px), одиночный трек - 152px
   const isCollection = embedUrl.includes('/album/') || embedUrl.includes('/playlist/');
   const frameHeight = isCollection ? '352' : '152';

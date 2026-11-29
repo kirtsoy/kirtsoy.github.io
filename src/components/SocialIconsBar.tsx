@@ -1,6 +1,7 @@
 import React from 'react';
 import { SocialLink, SocialCategory, SocialIconStyle } from '@/types/profile';
 import { BrandIcon, getBrandStyle } from './BrandIcons';
+import { sanitizeUrl } from '@/lib/url';
 
 interface SocialIconsBarProps {
   socials: SocialLink[];
@@ -106,7 +107,7 @@ export const SocialIconsBar: React.FC<SocialIconsBarProps> = ({
           return (
             <a
               key={item.id}
-              href={item.url}
+              href={sanitizeUrl(item.url)}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={item.title}

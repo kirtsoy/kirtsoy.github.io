@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
 import { ProfilePreset } from '@/types/presets';
+import { isLocalAdminAllowed } from '@/lib/adminGuard';
 
 const presetsFilePath = path.join(process.cwd(), 'src', 'data', 'presets.json');
 
@@ -22,17 +23,25 @@ function writePresets(presets: ProfilePreset[]) {
   fs.writeFileSync(presetsFilePath, JSON.stringify(presets, null, 2), 'utf-8');
 }
 
-export async function GET() {
+export async function GET(req: NextRequest) {
+  if (!isLocalAdminAllowed(req.headers)) {
+    return NextResponse.json({ error: 'Forbidden in public deployment' }, { status: 403 });
+  }
+
   try {
     const presets = readPresets();
     return NextResponse.json({ success: true, presets });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('GET /api/presets error:', error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ error: 'Failed to load presets' }, { status: 500 });
   }
 }
 
 export async function POST(req: NextRequest) {
+  if (!isLocalAdminAllowed(req.headers)) {
+    return NextResponse.json({ error: 'Forbidden in public deployment' }, { status: 403 });
+  }
+
   try {
     const body = await req.json();
     const { action } = body;

@@ -1,26 +1,13 @@
 import React from 'react';
 import { VideoEmbedBlockData } from '@/types/profile';
+import { getSafeYouTubeEmbedUrl } from '@/lib/url';
 
 interface VideoEmbedCardProps {
   block: VideoEmbedBlockData;
 }
 
 export const VideoEmbedCard: React.FC<VideoEmbedCardProps> = ({ block }) => {
-  // Автоматическое извлечение ID для YouTube ссылок
-  const getEmbedUrl = (url: string) => {
-    if (!url) return '';
-    if (url.includes('youtube.com/watch?v=')) {
-      const id = url.split('v=')[1]?.split('&')[0];
-      return `https://www.youtube.com/embed/${id}`;
-    }
-    if (url.includes('youtu.be/')) {
-      const id = url.split('youtu.be/')[1]?.split('?')[0];
-      return `https://www.youtube.com/embed/${id}`;
-    }
-    return url;
-  };
-
-  const embedUrl = getEmbedUrl(block.videoUrl);
+  const embedUrl = getSafeYouTubeEmbedUrl(block.videoUrl);
 
   return (
     <div className="w-full flex flex-col gap-2 rounded-[16px] overflow-hidden bg-black/40 border border-white/10 shadow-lg p-1">

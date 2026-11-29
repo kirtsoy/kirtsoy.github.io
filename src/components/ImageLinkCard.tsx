@@ -1,6 +1,7 @@
 import React from 'react';
 import { ImageLinkBlockData } from '@/types/profile';
 import { ExternalLink } from 'lucide-react';
+import { sanitizeUrl } from '@/lib/url';
 
 interface ImageLinkCardProps {
   block: ImageLinkBlockData;
@@ -10,7 +11,7 @@ interface ImageLinkCardProps {
 export const ImageLinkCard: React.FC<ImageLinkCardProps> = ({ block, isHalf = false }) => {
   return (
     <a
-      href={block.url}
+      href={sanitizeUrl(block.url)}
       target="_blank"
       rel="noopener noreferrer"
       className={`group relative block w-full overflow-hidden rounded-[16px] border border-white/10 shadow-lg transition-all duration-300 hover:scale-[1.01] hover:shadow-xl active:scale-[0.99] ${

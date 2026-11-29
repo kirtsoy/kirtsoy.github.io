@@ -3,6 +3,7 @@
 import React, { useRef, useState } from 'react';
 import { YouTubeCarouselBlockData } from '@/types/profile';
 import { ChevronLeft, ChevronRight, Play } from 'lucide-react';
+import { getSafeYouTubeEmbedUrl } from '@/lib/url';
 
 interface YouTubeCarouselProps {
   block: YouTubeCarouselBlockData;
@@ -29,19 +30,6 @@ export const YouTubeCarousel: React.FC<YouTubeCarouselProps> = ({ block }) => {
         setActiveIdx(idx);
       }
     }
-  };
-
-  const getEmbedUrl = (url: string) => {
-    if (!url) return '';
-    if (url.includes('youtube.com/watch?v=')) {
-      const id = url.split('v=')[1]?.split('&')[0];
-      return `https://www.youtube.com/embed/${id}`;
-    }
-    if (url.includes('youtu.be/')) {
-      const id = url.split('youtu.be/')[1]?.split('?')[0];
-      return `https://www.youtube.com/embed/${id}`;
-    }
-    return url;
   };
 
   if (!block.items || block.items.length === 0) return null;
@@ -93,7 +81,7 @@ export const YouTubeCarousel: React.FC<YouTubeCarouselProps> = ({ block }) => {
         style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
       >
         {block.items.map((video) => {
-          const embedUrl = getEmbedUrl(video.videoUrl);
+          const embedUrl = getSafeYouTubeEmbedUrl(video.videoUrl);
 
           return (
             <div
